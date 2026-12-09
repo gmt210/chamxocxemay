@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Lê Vũ Thành - 0948172172 | Chẩn Đoán & Sửa Chữa Xe Máy Chuyên Nghiệp</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Hệ thống kiểm tra, chẩn đoán chốt pan bệnh và quản lý sửa chữa xe máy động cơ xăng chuẩn 6 giai đoạn - Lê Vũ Thành 0948172172" />
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-soft: #fff7ed;
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --navy-light: #334155;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
+      --fail: #dc2626;
+      --fail-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { padding-bottom: 92px; }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+    }
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-top {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-top:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn-top.cloud-open {
+      background: rgba(22, 163, 74, 0.2);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+
+    /* Stepper Bar */
+    .stepper-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: sticky;
+      top: 58px;
+      z-index: 40;
+    }
+    .stepper-wrap::-webkit-scrollbar { display: none; }
+    .stepper {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      min-width: max-content;
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+    }
+    .step-pill.done {
+      background: var(--ok-soft);
+      border-color: #86efac;
+      color: #166534;
+    }
+    .step-pill.locked {
+      opacity: 0.6;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.09);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .step-pill.active .step-num { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .step-pill.done .step-num { background: #16a34a; color: #fff; }
+
+    /* Container & Cards */
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .badge-ok { background: var(--ok-soft); color: #166534; }
+    .badge-fail { background: var(--fail-soft); color: #991b1b; }
+    .badge-warn { background: var(--warn-soft); color: #92400e; }
+    .badge-info { background: var(--info-soft); color: #1e40af; }
+    .badge-neutral { background: #e2e8f0; color: #334155; }
+
+    /* Forms */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 540px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="number"], input[type="tel"], input[type="password"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Check Items */
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 9px;
+      background: var(--surface-alt);
+      transition: border-color 0.15s ease;
+    }
+    .check-item.is-fail {
+      border-color: #fca5a5;
+      background: #fffbfb;
+    }
+    .check-item.is-pass {
+      border-color: #86efac;
+    }
+    .check-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .check-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+    .check-std {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .status-group {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .st-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .st-btn.pass.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .st-btn.fail.active { background: var(--fail); border-color: var(--fail); color: #fff; }
+    .st-btn.na.active { background: #64748b; border-color: #64748b; color: #fff; }
+
+    /* Alerts */
+    .alert {
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: var(--warn-soft); border-color: #fcd34d; color: #78350f; }
+    .alert-ok { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .alert-fail { background: var(--fail-soft); border-color: #fca5a5; color: #7f1d1d; }
+    .alert-info { background: var(--info-soft); border-color: #93c5fd; color: #1e3a8a; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-outline { background: #fff; border: 1px solid var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger { background: var(--fail-soft); color: var(--fail); border: 1px solid #fecaca; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    /* Quote Row */
+    .quote-row {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 9px;
+      background: #fff;
+    }
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 45;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .bottom-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 70;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 18px; }
+    }
+
+    .case-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .case-item:hover { border-color: var(--primary); }
+    .case-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 11px;
+      border-radius: 10px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.45;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Print Styling */
+    @media print {
+      .topbar, .stepper-wrap, .bottom-bar, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .container { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">LVT</div>
+        <div style="min-width:0">
+          <div class="brand-title">Tool Lê Vũ Thành- 0948172172</div>
+          <div class="brand-sub" id="activePlateBanner">Hệ thống chẩn đoán & sửa chữa xe máy chuẩn 6 bước</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-top" onclick="openCasesModal()" title="Quản lý danh sách phiếu xe">
+          📋 Xe (<span id="caseCount">0</span>)
+        </button>
+        <button type="button" class="btn-top" id="btnCloudTop" onclick="openCloudModal()" title="Cổng quản trị Cloud & Database">
+          ☁️ <span id="cloudLockIcon">🔒</span> Cloud
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6-STAGE WORKFLOW STEPPER -->
+  <nav class="stepper-wrap">
+    <div class="stepper" id="stepper"></div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container" id="appMain"></main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <div class="bottom-bar no-print">
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-outline" id="btnPrevStep" onclick="changeStep(-1)">← Quay lại</button>
+      <div style="text-align:center; font-size:11.5px; color:var(--text-muted);" id="saveIndicator">Sẵn sàng</div>
+      <button type="button" class="btn btn-primary" id="btnNextStep" onclick="changeStep(1)">Tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CASES MANAGER -->
+  <div class="modal-backdrop" id="casesModal" onclick="if(event.target===this) closeModal('casesModal')">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <div class="card-title">📋 Quản lý hồ sơ tiếp nhận & sửa chữa xe</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('casesModal')">Đóng</button>
+      </div>
+
+      <div class="kpi-strip" id="casesKpiStrip"></div>
+
+      <div style="display:flex; gap:7px; margin-bottom:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="createNewCase()">+ Tiếp nhận xe mới</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="createSampleCase()">⚡ Tạo ca mẫu FI</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJSON()">⬇️ Xuất JSON</button>
+        <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+          ⬆️ Nhập JSON
+          <input type="file" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+        </label>
+      </div>
+      <div class="field">
+        <input type="text" id="caseSearchInput" placeholder="Tìm nhanh theo biển số, tên khách, số điện thoại hoặc dòng xe..." oninput="renderCasesList()" />
+      </div>
+      <div id="casesListContainer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CLOUD ADMIN GATE & DATABASE CONFIG -->
+  <div class="modal-backdrop" id="cloudModal" onclick="if(event.target===this) closeModal('cloudModal')">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <div class="card-title">☁️ Cổng Quản Trị Cloud & Database Trực Tuyến</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('cloudModal')">Đóng</button>
+      </div>
+
+      <!-- LOCKED VIEW -->
+      <div id="cloudLockedView">
+        <div class="alert alert-warn">
+          <strong>Khóa cấu hình trên máy này.</strong> Mật khẩu chỉ ngăn bấm nhầm hoặc xem lướt. Dữ liệu Cloud được bảo vệ bằng đăng nhập Supabase.
+        </div>
+        <div class="field">
+          <label for="adminPassInput">Mật khẩu quản trị</label>
+          <input type="password" id="adminPassInput" placeholder="Mật khẩu (lần đầu: tự đặt, từ 8 ký tự)" onkeydown="if(event.key==='Enter') unlockCloudAdmin()" />
+        </div>
+        <div id="adminPassError" class="alert alert-fail hidden" style="margin-top:8px;"></div>
+        <button type="button" class="btn btn-primary btn-block" onclick="unlockCloudAdmin()">🔓 Xác thực & Mở khóa Cloud</button>
+      </div>
+
+      <!-- UNLOCKED ADMIN VIEW -->
+      <div id="cloudUnlockedView" class="hidden">
+        <div class="alert alert-ok" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span>✅ Đã mở khóa quyền quản trị <strong>Lê Vũ Thành</strong></span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="lockCloudAdmin()">🔒 Khóa phiên</button>
+        </div>
+
+        <div class="card" style="background:var(--surface-alt); margin-bottom:12px;">
+          <div class="card-title" style="font-size:14px; margin-bottom:8px;">1. Kết nối cơ sở dữ liệu trực tuyến (Online Database)</div>
+          <div class="field">
+            <label>Chế độ lưu trữ</label>
+            <select id="dbModeSelect" onchange="toggleDbFields()">
+              <option value="local">Local Storage (Lưu cục bộ trên thiết bị)</option>
+              <option value="supabase">Supabase PostgreSQL REST API (Khuyên dùng - Miễn phí/Pro)</option>
+              <option value="custom">Custom REST API (Cloudflare Workers / Server riêng)</option>
+            </select>
+          </div>
+
+          <div id="supabaseFields" class="hidden">
+            <div class="grid-2">
+              <div class="field"><label>Email đăng nhập Supabase</label><input type="text" id="sbEmail" autocomplete="username" /></div>
+              <div class="field"><label>Mật khẩu Supabase</label><input type="password" id="sbPass" /></div>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" style="margin-bottom:10px" onclick="sbLogin()">Đăng nhập Supabase</button>
+            <div class="field">
+              <label>Supabase Project URL</label>
+              <input type="text" id="sbUrl" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+            </div>
+            <div class="field">
+              <label>Supabase API Key (chỉ dùng anon / publishable key)</label>
+              <input type="password" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+            </div>
+          </div>
+
+          <div id="customApiFields" class="hidden">
+            <div class="field">
+              <label>Endpoint URL</label>
+              <input type="text" id="customApiUrl" placeholder="https://api.tenmien.com/repair-cases" />
+            </div>
+            <div class="field">
+              <label>Bearer Token / API Key</label>
+              <input type="password" id="customApiToken" placeholder="Nhập token xác thực..." />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCloudConfig()">💾 Lưu cấu hình</button>
+            <button type="button" class="btn btn-navy btn-sm" onclick="syncAllToCloud()">🔄 Đẩy toàn bộ lên Cloud</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="pullFromCloud()">⬇️ Tải dữ liệu từ Cloud</button>
+          </div>
+          <div id="cloudSyncStatus" style="font-size:12px; color:var(--text-secondary); margin-top:8px; font-weight:600;"></div>
+        </div>
+
+        <div class="card" style="background:var(--surface-alt); margin-bottom:12px;">
+          <div class="card-title" style="font-size:14px; margin-bottom:8px;">2. Đổi mật khẩu quản trị Cloud</div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Mật khẩu mới</label>
+              <input type="password" id="newAdminPass" placeholder="Tối thiểu 6 ký tự" />
+            </div>
+            <div class="field">
+              <label>Xác nhận mật khẩu mới</label>
+              <input type="password" id="confirmAdminPass" placeholder="Nhập lại mật khẩu mới" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="changeAdminPassword()">🔑 Cập nhật mật khẩu quản trị</button>
+        </div>
+
+        <div class="card" style="background:var(--surface-alt); margin-bottom:0;">
+          <div class="card-header" style="margin-bottom:6px; border:none; padding:0;">
+            <div class="card-title" style="font-size:14px;">3. Script SQL tạo bảng chuẩn trên Supabase</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copySqlSchema()">📋 Copy SQL</button>
+          </div>
+          <div class="code-box" id="sqlSchemaBox">-- Bảng lưu trữ hồ sơ tiếp nhận, chẩn đoán & sửa chữa xe máy
+CREATE TABLE IF NOT EXISTS repair_cases (
+  id TEXT PRIMARY KEY,
+  plate TEXT NOT NULL,
+  model TEXT,
+  customer_name TEXT,
+  customer_phone TEXT,
+  status TEXT DEFAULT 'in_progress',
+  root_cause TEXT,
+  total_amount NUMERIC DEFAULT 0,
+  payload JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- BẮT BUỘC: chỉ tài khoản của xưởng được đọc/ghi.
+-- Thay email bên dưới, tạo user đó trong Authentication, tắt đăng ký công khai.
+ALTER TABLE repair_cases ENABLE ROW LEVEL SECURITY;
+CREATE POLICY shop_only ON repair_cases FOR ALL TO authenticated
+  USING (auth.jwt() ->> 'email' = 'email-cua-xuong@example.com')
+  WITH CHECK (auth.jwt() ->> 'email' = 'email-cua-xuong@example.com');</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ==========================================================================
+   1. MASTER DIAGNOSTIC KNOWLEDGE BASE (6-STAGE MOTORCYCLE WORKFLOW)
+   ========================================================================== */
+const STAGES = [
+  { id: 1, short: "1. Tiếp nhận", title: "Giai đoạn 1: Tiếp nhận & Khai thác triệu chứng" },
+  { id: 2, short: "2. Khởi động", title: "Giai đoạn 2: Kiểm tra an toàn & Khởi động nhanh" },
+  { id: 3, short: "3. Chốt Pan", title: "Giai đoạn 3: Kiểm tra 5 hệ thống & Cô lập nguyên nhân" },
+  { id: 4, short: "4. Báo giá", title: "Giai đoạn 4: Phương án sửa chữa & Duyệt báo giá" },
+  { id: 5, short: "5. Sửa & QA", title: "Giai đoạn 5: Thực hiện sửa chữa & Kiểm soát chất lượng" },
+  { id: 6, short: "6. Nghiệm thu", title: "Giai đoạn 6: Chạy thử, Đối chứng & Bàn giao" }
+];
+
+const SYMPTOM_TAGS = [
+  { code: "NO_START", label: "Không nổ máy / Khó đề", q: "Đề có tua khỏe không? Bơm xăng có rè 3 giây khi bật khóa?" },
+  { code: "STALL_IDLE", label: "Mất garanty / Hay tắt máy", q: "Tắt máy khi nguội hay nóng máy? Khi giảm ga đột ngột có tắt không?" },
+  { code: "HESITATION", label: "Hụt ga / Giật cục khi tăng tốc", q: "Hụt ở dải ga đầu (0-1/4) hay ga cuối? Mới đổ xăng hoặc rửa xe gần đây?" },
+  { code: "POOR_FUEL", label: "Hao xăng / Khói đen", q: "Mức tiêu hao ước tính bao nhiêu km/lít? Bugi có muội đen khô không?" },
+  { code: "ENGINE_NOISE", label: "Tiếng kêu lạ trong máy / Nồi", q: "Kêu vùng đầu bò (cam cò), giữa lốc (dên) hay bên nồi CVT? Kêu theo tua máy?" },
+  { code: "VIBRATION_CVT", label: "Rung đầu / Trượt nồi / Yếu máy", q: "Rung khi bắt đầu lên ga (20-30 km/h) hay ì máy khi chở nặng/leo dốc?" },
+  { code: "OVERHEAT", label: "Nóng máy / Báo quá nhiệt", q: "Quạt két nước có quay không? Nước làm mát có hao hụt hay sôi trào?" },
+  { code: "MIL_ON", label: "Sáng đèn báo lỗi FI (MIL)", q: "Đèn báo sáng liên tục hay nhấp nháy mã lỗi? Xe có bị giới hạn vòng tua?" },
+  { code: "CHASSIS_BRAKE", label: "Rung lắc lái / Kêu gầm / Phanh kém", q: "Nhả tay lái có lạng không? Qua ổ gà có cụp cổ hay xì dầu phuộc?" }
+];
+
+const TRIGGER_FACTORS = [
+  "Mới rửa xe / đi mưa ngập",
+  "Mới đổ xăng ở trạm lạ",
+  "Xe để lâu không chạy (>2 tuần)",
+  "Vừa bảo dưỡng / sửa ở nơi khác",
+  "Chở nặng / chạy đường dài liên tục",
+  "Tự nhiên phát sinh khi đang chạy"
+];
+
+const SAFETY_CHECKS = [
+  { id: "oil_level", name: "Mức & chất lượng dầu máy (nhớt)", std: "Đủ vạch thăm, không lẫn nước/xăng, không cháy đen đặc" },
+  { id: "coolant_level", name: "Nước làm mát (nếu xe làm mát dung dịch)", std: "Mức giữa LOW - FULL, không rò rỉ két/ống dẫn" },
+  { id: "brake_throttle", name: "Hành trình tay ga & phanh trước/sau", std: "Tay ga hồi mượt không kẹt; phanh ăn, không bó cứng" },
+  { id: "side_stand", name: "Công tắc chân chống cạnh & công tắc đề", std: "Đóng/ngắt đúng logic an toàn khởi động" }
+];
+
+const SYSTEM_TESTS = [
+  { id: "fuel_pressure", sys: "1. Nhiên liệu & Nạp khí", name: "Đo áp suất bơm xăng", std: "Chuẩn FI: 294 kPa (2.9 - 3.1 kg/cm²), giữ áp tốt" },
+  { id: "injector_carb", sys: "1. Nhiên liệu & Nạp khí", name: "Kim phun (độ tơi/rò rỉ) hoặc Chế hòa khí", std: "Phun tơi hình nón đều, không nhỏ giọt / mức phao chuẩn" },
+  { id: "air_intake", sys: "1. Nhiên liệu & Nạp khí", name: "Lọc gió, cổ hút & hở gió giả", std: "Lọc gió sạch thông thoáng; cổ hút kín không nứt hở" },
+  { id: "isc_iacv", sys: "1. Nhiên liệu & Nạp khí", name: "Van cầm chừng ISC / IACV & họng ga", std: "Họng ga sạch muội, van ISC hoạt động đúng bước" },
+  { id: "spark_plug", sys: "2. Đánh lửa & Điện", name: "Bugi, tẩu bugi & Bô-bin sườn", std: "Tia lửa xanh mạnh, khe hở 0.7-0.8mm, sứ cách điện khô sạch" },
+  { id: "battery_charge", sys: "2. Đánh lửa & Điện", name: "Ắc quy & Hệ thống sạc (Stator / IC sạc)", std: "Tĩnh ≥ 12.5V; khi đề ≥ 10.2V; sạc 3000 rpm: 13.8 - 14.5V" },
+  { id: "ckp_wiring", sys: "2. Đánh lửa & Điện", name: "Cảm biến CKP, giắc nối & tiếp mát sườn", std: "Điện trở/xung CKP chuẩn, giắc không oxy hóa lỏng lẻo" },
+  { id: "compression", sys: "3. Cơ khí động cơ & Phân phối khí", name: "Đo áp suất nén buồng đốt", std: "Chuẩn 10 - 13 kg/cm² (tùy dòng xe), không tụt áp nhanh" },
+  { id: "valve_timing", sys: "3. Cơ khí động cơ & Phân phối khí", name: "Khe hở nhiệt xupap, dấu cam & tăng cam", std: "Đúng khe hở tiêu chuẩn (Nạp ~0.10mm, Xả ~0.15mm), xích cam căng" },
+  { id: "lube_cooling", sys: "3. Cơ khí động cơ & Phân phối khí", name: "Bơm nhớt, két nước, quạt & van hằng nhiệt", std: "Nhớt bơm lên đầu bò mạnh; quạt quay đúng ngưỡng nhiệt" },
+  { id: "cvt_belt_rollers", sys: "4. Truyền động (CVT / Côn số)", name: "Dây curoa, bi nồi & puly trước/sau (Xe ga)", std: "Dây không nứt/mòn quá giới hạn; bi nồi tròn đều, rãnh trượt mượt" },
+  { id: "clutch_chain", sys: "4. Truyền động (CVT / Côn số)", name: "Bố 3 càng/chuông côn (Ga) hoặc Bố nồi/Nhông xích (Số)", std: "Bố bám đều không cháy chai; nhông xích đúng độ chùng" },
+  { id: "steering_susp", sys: "5. Khung gầm, Lái & Phanh", name: "Chén cổ, phuộc trước/sau, bạc đạn & phanh", std: "Cổ lái mượt không khấc; phuộc khô dầu; đĩa/má phanh đạt dày" }
+];
+
+const DIAGNOSTIC_RULES = [
+  { test: "fuel_pressure", sym: "HESITATION", cause: "Bơm xăng yếu / Nghẹt lọc xăng trong thùng (tụt áp khi tải cao)" },
+  { test: "fuel_pressure", sym: "NO_START", cause: "Hỏng mô-tơ bơm xăng hoặc mất nguồn cấp bơm xăng" },
+  { test: "injector_carb", sym: "HESITATION", cause: "Kim phun nghẹt bẩn / Chế hòa khí tắc gic-lơ hoặc sai mức xăng" },
+  { test: "isc_iacv", sym: "STALL_IDLE", cause: "Bẩn họng ga / Kẹt van điều khiển cầm chừng ISC (IACV)" },
+  { test: "spark_plug", sym: "NO_START", cause: "Chết bugi / Đánh lửa yếu do tẩu bugi hoặc bô-bin sườn hỏng" },
+  { test: "battery_charge", sym: "NO_START", cause: "Ắc quy yếu sụt áp hoặc hỏng IC sạc / cuộn phát" },
+  { test: "compression", sym: "STALL_IDLE", cause: "Tụt áp suất nén do hở xupap (cháy mặt xupap / đội xupap) hoặc mòn xéc-măng" },
+  { test: "valve_timing", sym: "ENGINE_NOISE", cause: "Sai khe hở nhiệt xupap hoặc chùng xích cam / hỏng tăng cam" },
+  { test: "cvt_belt_rollers", sym: "VIBRATION_CVT", cause: "Mòn vát bi nồi / Dây curoa giãn chai gây trượt truyền động CVT" },
+  { test: "clutch_chain", sym: "VIBRATION_CVT", cause: "Cháy bề mặt bố 3 càng / Chuông côn mòn rãnh gây rung giật khi đề-pa" }
+];
+
+const SOP_CHECKLIST = [
+  "Vệ sinh sạch bề mặt tiếp xúc, chi tiết tháo rời trước khi lắp ráp",
+  "Thay mới 100% ron, phớt, gioăng dùng một lần theo đúng quy chuẩn",
+  "Siết đúng lực siết tiêu chuẩn các bulong trọng yếu (đầu bò, nồi, bánh xe)",
+  "Kiểm tra xoay máy / quay bánh nhẹ nhàng, không kẹt cấn trước khi đóng nắp",
+  "Rà soát toàn bộ giắc điện, ống xăng, ống nước đảm bảo không cọ xát/kẹp dây",
+  "Xóa mã lỗi lịch sử (nếu có) & reset vị trí bướm ga / ECM sau bảo dưỡng"
+];
+
+/* ==========================================================================
+   2. SECURITY & STORAGE ADAPTER (GITHUB + CLOUDFLARE + SUPABASE READY)
+   ========================================================================== */
+const STORAGE_KEYS = {
+  CASES: "lvt_moto_cases_v3",
+  ACTIVE_ID: "lvt_moto_active_id_v3",
+  CLOUD_CFG: "lvt_moto_cloud_cfg_v3",
+  ADMIN_HASH: "lvt_moto_admin_hash_v3"
+};
+
+let isCloudUnlocked = false;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+// Pure JS SHA-256 fallback so password works even over non-HTTPS local preview
+function fallbackSha256(ascii) {
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = "";
+  const words = [];
+  const asciiBitLength = ascii.length * 8;
+  const hash = [];
+  const k = [];
+  let primeCounter = 0;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += "\x80";
+  while ((ascii.length % 64) - 56) ascii += "\x00";
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ (~e & hash[6])) + k[i] +
+        (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash.unshift((temp1 + temp2) | 0);
+      hash[4] = (hash[4] + temp1) | 0;
+      hash.pop();
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
+async function sha256Hex(text) {
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) {}
+  return fallbackSha256(unescape(encodeURIComponent(text)));
+}
+
+const StorageAdapter = {
+  getCloudConfig() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CLOUD_CFG)) || {
+        mode: "local",
+        sbUrl: "",
+        sbKey: "",
+        customApiUrl: "",
+        customApiToken: ""
+      };
+    } catch {
+      return { mode: "local", sbUrl: "", sbKey: "", customApiUrl: "", customApiToken: "" };
+    }
+  },
+  saveCloudConfig(cfg) {
+    localStorage.setItem(STORAGE_KEYS.CLOUD_CFG, JSON.stringify(cfg));
+  },
+  loadCases() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CASES)) || [];
+    } catch {
+      return [];
+    }
+  },
+  saveCases(list) {
+    localStorage.setItem(STORAGE_KEYS.CASES, JSON.stringify(list));
+  },
+  async pushCaseOnline(caseObj) {
+    const cfg = this.getCloudConfig();
+    if (cfg.mode === "local") return { ok: true, localOnly: true };
+
+    if (cfg.mode === "supabase" && cfg.sbUrl && cfg.sbKey) {
+      const url = `${cfg.sbUrl.replace(/\/$/, "")}/rest/v1/repair_cases`;
+      const row = {
+        id: caseObj.id,
+        plate: caseObj.plate || "CHUA-CO-BIEN",
+        model: caseObj.model || "",
+        customer_name: caseObj.customerName || "",
+        customer_phone: caseObj.customerPhone || "",
+        status: caseObj.step6?.verified ? "completed" : "in_progress",
+        root_cause: caseObj.step3?.rootCause || "",
+        total_amount: calcQuoteTotals(caseObj).grandTotal,
+        payload: caseObj,
+        updated_at: new Date().toISOString()
+      };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": cfg.sbKey,
+          "Authorization": `Bearer ${sbToken || cfg.sbKey}`,
+          "Prefer": "resolution=merge-duplicates"
+        },
+        body: JSON.stringify(row)
+      });
+      if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+      return { ok: true };
+    }
+
+    if (cfg.mode === "custom" && cfg.customApiUrl) {
+      const res = await fetch(cfg.customApiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(cfg.customApiToken ? { "Authorization": `Bearer ${cfg.customApiToken}` } : {})
+        },
+        body: JSON.stringify(caseObj)
+      });
+      if (!res.ok) throw new Error(`Custom API HTTP ${res.status}`);
+      return { ok: true };
+    }
+    return { ok: false, error: "Chưa cấu hình đầy đủ URL/Key" };
+  },
+  async pullCasesOnline() {
+    const cfg = this.getCloudConfig();
+    if (cfg.mode === "supabase" && cfg.sbUrl && cfg.sbKey) {
+      const url = `${cfg.sbUrl.replace(/\/$/, "")}/rest/v1/repair_cases?select=payload&order=updated_at.desc`;
+      const res = await fetch(url, {
+        headers: {
+          "apikey": cfg.sbKey,
+          "Authorization": `Bearer ${sbToken || cfg.sbKey}`
+        }
+      });
+      if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+      const rows = await res.json();
+      return rows.map(r => r.payload).filter(Boolean);
+    }
+    if (cfg.mode === "custom" && cfg.customApiUrl) {
+      const res = await fetch(cfg.customApiUrl, {
+        headers: cfg.customApiToken ? { "Authorization": `Bearer ${cfg.customApiToken}` } : {}
+      });
+      if (!res.ok) throw new Error(`Custom API HTTP ${res.status}`);
+      return await res.json();
+    }
+    throw new Error("Vui lòng chọn chế độ Supabase hoặc Custom API trước.");
+  }
+};
+
+/* ==========================================================================
+   3. STATE MANAGEMENT
+   ========================================================================== */
+let cases = [];
+let activeCaseId = null;
+
+function createEmptyCase(overrides = {}) {
+  const id = "CASE-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  return {
+    id,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    currentStep: 1,
+    plate: "",
+    model: "",
+    fuelType: "FI (Phun xăng điện tử)",
+    odo: "",
+    customerName: "",
+    customerPhone: "",
+    symptoms: [],
+    triggers: [],
+    customerStory: "",
+    exteriorNotes: "",
+    step2: {
+      safety: {},
+      crankStatus: "Đề khỏe, máy quay tốt",
+      noiseZone: "Không có tiếng kêu bất thường",
+      exhaustSmoke: "Bình thường (không khói)",
+      dtcCodes: "",
+      liveData: {
+        battV: "",
+        ectC: "",
+        tpsPct: "",
+        injMs: ""
+      },
+      notes: ""
+    },
+    step3: {
+      tests: {},
+      customTests: [],
+      rootCause: "",
+      secondaryCause: "",
+      panLocked: false
+    },
+    step4: {
+      items: [],
+      disassemblyContingency: 0,
+      customerApproved: false,
+      approvalNote: ""
+    },
+    step5: {
+      sopChecked: {},
+      extraFindings: "",
+      techName: "Lê Vũ Thành"
+    },
+    step6: {
+      idleCheck: false,
+      leakCheck: false,
+      roadTestDone: false,
+      verified: false,
+      revisitFlag: false,
+      revisitReason: "",
+      handoverAdvice: ""
+    },
+    ...overrides
+  };
+}
+
+function normalizeCase(raw) {
+  const base = createEmptyCase();
+  const merge = (d, s) => {
+    if (Array.isArray(d)) return Array.isArray(s) ? s : d;
+    if (d && typeof d === "object") {
+      const o = (s && typeof s === "object") ? { ...s } : {};
+      Object.keys(d).forEach(k => o[k] = merge(d[k], o[k]));
+      return o;
+    }
+    return s ?? d;
+  };
+  const c = merge(base, raw);
+  c.id = String(c.id).replace(/[^\w-]/g, "");
+  c.currentStep = Math.min(6, Math.max(1, Number(c.currentStep) || 1));
+  c.step4.disassemblyContingency = Number(c.step4.disassemblyContingency) || 0;
+  c.step4.items.forEach(it => ["qty", "unitPrice", "labor"].forEach(k => it[k] = Number(it[k]) || 0));
+  return c;
+}
+
+// Gộp theo mã phiếu, giữ bản cập nhật mới hơn; không xóa phiếu đang có
+function mergeCases(incoming) {
+  const map = new Map(cases.map(c => [c.id, c]));
+  incoming.filter(x => x && x.id).map(normalizeCase).forEach(c => {
+    const old = map.get(c.id);
+    if (!old || String(c.updatedAt) > String(old.updatedAt)) map.set(c.id, c);
+  });
+  cases = [...map.values()];
+}
+
+function resetApproval(c) {
+  if (!c.step4.customerApproved) return;
+  c.step4.customerApproved = false;
+  saveCurrentState();
+  showToast("Báo giá đã thay đổi, cần khách duyệt lại.");
+  const box = document.querySelector('input[onchange*="step4.customerApproved"]');
+  if (box) box.checked = false;
+}
+
+// Chỉ cập nhật vùng tính toán để không mất con trỏ khi đang gõ
+function refreshLive() {
+  const c = getActiveCase();
+  const render = [renderStage1, renderStage2, renderStage3, renderStage4, renderStage5, renderStage6][c.currentStep - 1];
+  const tpl = document.createElement("template");
+  tpl.innerHTML = render(c);
+  const fresh = tpl.content.querySelectorAll("[data-live]");
+  document.querySelectorAll("#appMain [data-live]").forEach((el, i) => fresh[i] && el.replaceWith(fresh[i]));
+  renderStepper();
+}
+
+function getActiveCase() {
+  let c = cases.find(x => x.id === activeCaseId);
+  if (!c) {
+    if (cases.length === 0) {
+      c = createEmptyCase();
+      cases.push(c);
+    } else {
+      c = cases[0];
+    }
+    activeCaseId = c.id;
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, activeCaseId);
+    StorageAdapter.saveCases(cases);
+  }
+  return c;
+}
+
+function saveCurrentState(syncOnline = false) {
+  const c = getActiveCase();
+  c.updatedAt = new Date().toISOString();
+  StorageAdapter.saveCases(cases);
+  localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, activeCaseId);
+  updateTopHeader();
+  const ind = document.getElementById("saveIndicator");
+  if (ind) {
+    ind.textContent = "Đã lưu lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+  if (syncOnline) {
+    StorageAdapter.pushCaseOnline(c).catch(() => showToast("Đã lưu trên máy, nhưng chưa đồng bộ được lên Cloud."));
+  }
+}
+
+/* ==========================================================================
+   4. LOGIC GATES & CALCULATIONS
+   ========================================================================== */
+function getFailedTests(c) {
+  const failed = [];
+  SYSTEM_TESTS.forEach(t => {
+    if (c.step3.tests[t.id]?.status === "FAIL") {
+      failed.push({ id: t.id, name: t.name, sys: t.sys, note: c.step3.tests[t.id]?.note || "" });
+    }
+  });
+  (c.step3.customTests || []).forEach(ct => {
+    if (ct.status === "FAIL") {
+      failed.push({ id: ct.id, name: ct.name, sys: "Kiểm tra bổ sung", note: ct.note || "" });
+    }
+  });
+  return failed;
+}
+
+function checkGate1(c) {
+  const failed = getFailedTests(c);
+  const hasRoot = (c.step3.rootCause || "").trim().length >= 4;
+  return {
+    passed: failed.length >= 1 && hasRoot && c.step3.panLocked,
+    failedCount: failed.length,
+    hasRoot
+  };
+}
+
+function checkGate2(c) {
+  return c.step4.items.length > 0 && c.step4.customerApproved;
+}
+
+function checkGate3(c) {
+  return c.step6.idleCheck && c.step6.leakCheck && c.step6.roadTestDone && c.step6.verified;
+}
+
+function calcQuoteTotals(c) {
+  let mustTotal = 0;
+  let shouldTotal = 0;
+  let watchTotal = 0;
+  (c.step4.items || []).forEach(it => {
+    const sub = (Number(it.qty) || 0) * (Number(it.unitPrice) || 0) + (Number(it.labor) || 0);
+    if (it.priority === "must") mustTotal += sub;
+    else if (it.priority === "should") shouldTotal += sub;
+    else watchTotal += sub;
+  });
+  const contingency = Number(c.step4.disassemblyContingency) || 0;
+  return {
+    mustTotal,
+    shouldTotal,
+    watchTotal,
+    contingency,
+    grandTotal: mustTotal + shouldTotal + watchTotal + contingency
+  };
+}
+
+function formatVND(num) {
+  return (Number(num) || 0).toLocaleString("vi-VN") + " đ";
+}
+
+function getSmartSuggestions(c) {
+  const failedIds = new Set(getFailedTests(c).map(f => f.id));
+  const syms = new Set(c.symptoms || []);
+  const matches = [];
+  DIAGNOSTIC_RULES.forEach(rule => {
+    if (failedIds.has(rule.test)) {
+      matches.push({
+        cause: rule.cause,
+        score: syms.has(rule.sym) ? "Khớp cao (Triệu chứng + Kết quả đo)" : "Khớp từ bài kiểm tra FAIL"
+      });
+    }
+  });
+  return matches;
+}
+
+/* ==========================================================================
+   5. UI RENDERING
+   ========================================================================== */
+function updateTopHeader() {
+  const c = getActiveCase();
+  document.getElementById("caseCount").textContent = cases.length;
+  const plateText = c.plate ? `${c.plate.toUpperCase()}${c.model ? " • " + c.model : ""}` : "Phiếu mới chưa nhập biển số";
+  document.getElementById("activePlateBanner").textContent = `${plateText} • Bước ${c.currentStep}/6`;
+
+  const cloudBtn = document.getElementById("btnCloudTop");
+  const cloudIcon = document.getElementById("cloudLockIcon");
+  if (isCloudUnlocked) {
+    cloudBtn.classList.add("cloud-open");
+    cloudIcon.textContent = "🔓";
+  } else {
+    cloudBtn.classList.remove("cloud-open");
+    cloudIcon.textContent = "🔒";
+  }
+}
+
+function renderStepper() {
+  const c = getActiveCase();
+  const g1 = checkGate1(c).passed;
+  const g2 = checkGate2(c);
+  const g3 = checkGate3(c);
+
+  const stepperEl = document.getElementById("stepper");
+  stepperEl.innerHTML = STAGES.map(st => {
+    let cls = "step-pill";
+    if (st.id === c.currentStep) cls += " active";
+    else if (
+      (st.id <= 2 && c.currentStep > st.id) ||
+      (st.id === 3 && g1) ||
+      (st.id === 4 && g2) ||
+      (st.id === 5 && Object.values(c.step5.sopChecked).filter(Boolean).length >= 4) ||
+      (st.id === 6 && g3)
+    ) {
+      cls += " done";
+    }
+    if (st.id >= 4 && !g1) cls += " locked";
+    return `<button type="button" class="${cls}" onclick="goToStep(${st.id})">
+      <span class="step-num">${st.id}</span>
+      <span>${st.short}</span>
+    </button>`;
+  }).join("");
+
+  document.getElementById("btnPrevStep").disabled = c.currentStep === 1;
+  document.getElementById("btnNextStep").textContent = c.currentStep === 6 ? "Hoàn tất ✓" : "Tiếp theo →";
+}
+
+function goToStep(stepId) {
+  const c = getActiveCase();
+  if (stepId >= 4 && !checkGate1(c).passed) {
+    showToast("🔒 Cổng khóa 1: Cần ≥ 1 mục FAIL + Nguyên nhân gốc rễ + bấm Chốt Pan ở Bước 3!");
+    c.currentStep = 3;
+    saveCurrentState();
+    renderAll();
+    return;
+  }
+  if (stepId >= 5 && !checkGate2(c)) {
+    showToast("Cần có báo giá và khách đã duyệt trước khi sửa (Bước 4).");
+    stepId = 4;
+  }
+  c.currentStep = stepId;
+  saveCurrentState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function changeStep(delta) {
+  const c = getActiveCase();
+  const target = Math.min(6, Math.max(1, c.currentStep + delta));
+  if (delta > 0 && c.currentStep === 6) {
+    if (!checkGate3(c)) { showToast("Chưa đủ 4 mục nghiệm thu."); return; }
+    saveCurrentState(true);
+    showToast("✅ Đã lưu hoàn tất hồ sơ xe!");
+    return;
+  }
+  goToStep(target);
+}
+
+function renderAll() {
+  updateTopHeader();
+  renderStepper();
+  const c = getActiveCase();
+  const main = document.getElementById("appMain");
+
+  if (c.currentStep === 1) main.innerHTML = renderStage1(c);
+  else if (c.currentStep === 2) main.innerHTML = renderStage2(c);
+  else if (c.currentStep === 3) main.innerHTML = renderStage3(c);
+  else if (c.currentStep === 4) main.innerHTML = renderStage4(c);
+  else if (c.currentStep === 5) main.innerHTML = renderStage5(c);
+  else if (c.currentStep === 6) main.innerHTML = renderStage6(c);
+}
+
+/* -------------------- STAGE 1 -------------------- */
+function renderStage1(c) {
+  const selectedSyms = SYMPTOM_TAGS.filter(s => c.symptoms.includes(s.code));
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏍️ 1.1 Định danh xe & Khách hàng</div>
+        <span class="badge badge-info">Giai đoạn 1/6</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Biển số xe *</label>
+          <input type="text" value="${escapeHtml(c.plate)}" placeholder="VD: 29B1-889.99"
+            oninput="updateField('plate', this.value)" />
+        </div>
+        <div class="field">
+          <label>Hãng / Dòng xe / Đời xe *</label>
+          <input type="text" value="${escapeHtml(c.model)}" placeholder="VD: Honda Air Blade 125 (2021)"
+            oninput="updateField('model', this.value)" />
+        </div>
+        <div class="field">
+          <label>Hệ thống nhiên liệu</label>
+          <select onchange="updateField('fuelType', this.value)">
+            <option ${c.fuelType.includes("FI") ? "selected" : ""}>FI (Phun xăng điện tử)</option>
+            <option ${c.fuelType.includes("Chế") ? "selected" : ""}>Chế hòa khí (Bình xăng con)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Số ODO hiện tại (km)</label>
+          <input type="number" value="${escapeHtml(c.odo)}" placeholder="VD: 28500"
+            oninput="updateField('odo', this.value)" />
+        </div>
+        <div class="field">
+          <label>Tên khách hàng</label>
+          <input type="text" value="${escapeHtml(c.customerName)}" placeholder="Anh/Chị..."
+            oninput="updateField('customerName', this.value)" />
+        </div>
+        <div class="field">
+          <label>Số điện thoại khách</label>
+          <input type="tel" value="${escapeHtml(c.customerPhone)}" placeholder="09xx..."
+            oninput="updateField('customerPhone', this.value)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🩺 1.2 Khai thác triệu chứng & Câu hỏi phân nhánh</div>
+      </div>
+      <label>Chọn triệu chứng khách phản ánh (chạm để bật/tắt):</label>
+      <div class="chips" style="margin-bottom:10px;">
+        ${SYMPTOM_TAGS.map(s => `
+          <div class="chip ${c.symptoms.includes(s.code) ? "selected" : ""}" onclick="toggleArrayItem('symptoms', '${s.code}')">
+            ${s.label}
+          </div>
+        `).join("")}
+      </div>
+
+      ${selectedSyms.length > 0 ? `
+        <div class="alert alert-info">
+          <strong>Câu hỏi kỹ thuật cần khai thác thêm từ khách:</strong>
+          <ul style="margin:6px 0 0 18px; padding:0;">
+            ${selectedSyms.map(s => `<li><strong>${s.label}:</strong> ${s.q}</li>`).join("")}
+          </ul>
+        </div>
+      ` : ""}
+
+      <label style="margin-top:8px;">Yếu tố kích hoạt gần đây:</label>
+      <div class="chips" style="margin-bottom:10px;">
+        ${TRIGGER_FACTORS.map(t => `
+          <div class="chip ${c.triggers.includes(t) ? "selected" : ""}" onclick="toggleArrayItem('triggers', '${escapeJs(t)}')">
+            ${t}
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="field">
+        <label>Ghi chép chi tiết lời kể khách & điều kiện xảy ra lỗi</label>
+        <textarea placeholder="VD: Sáng đề 3-4 lần mới nổ, chạy nóng máy dừng đèn đỏ hay tắt máy..."
+          oninput="updateField('customerStory', this.value)">${escapeHtml(c.customerStory)}</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📸 1.3 Ghi nhận hiện trạng ngoại quan trước sửa</div>
+      </div>
+      <div class="field">
+        <label>Trầy xước vỏ nhựa, rò rỉ nhớt/xăng/nước gầm máy, tình trạng lốp/đèn</label>
+        <textarea placeholder="VD: Yếm trái xước nhẹ từ trước, gầm bưởng côn ẩm dầu..."
+          oninput="updateField('exteriorNotes', this.value)">${escapeHtml(c.exteriorNotes)}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------- STAGE 2 -------------------- */
+function renderStage2(c) {
+  const ld = c.step2.liveData;
+  const battWarn = ld.battV && (Number(ld.battV) < 12.2 || Number(ld.battV) > 14.8);
+  const ectWarn = ld.ectC && Number(ld.ectC) > 105;
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🛡️ 2.1 Kiểm tra an toàn trước vận hành</div>
+        <span class="badge badge-info">Giai đoạn 2/6</span>
+      </div>
+      ${SAFETY_CHECKS.map(item => {
+        const st = c.step2.safety[item.id] || "";
+        return `
+          <div class="check-item ${st === "PASS" ? "is-pass" : st === "FAIL" ? "is-fail" : ""}">
+            <div class="check-top">
+              <div>
+                <div class="check-name">${item.name}</div>
+                <div class="check-std">Chuẩn: ${item.std}</div>
+              </div>
+              <div class="status-group">
+                <button type="button" class="st-btn pass ${st === "PASS" ? "active" : ""}" onclick="setSafety('${item.id}', 'PASS')">ĐẠT</button>
+                <button type="button" class="st-btn fail ${st === "FAIL" ? "active" : ""}" onclick="setSafety('${item.id}', 'FAIL')">LỖI</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎧 2.2 Test khởi động & Nghe tiếng máy nhanh</div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Trạng thái đề / đạp khởi động</label>
+          <select onchange="updateNested('step2.crankStatus', this.value)">
+            ${["Đề khỏe, máy quay tốt", "Đề yếu / sụt áp đèn", "Rơ-le kêu tạch nhưng không quay", "Không nổ dù tua đề khỏe", "Bó cứng cơ khí / không đạp được"].map(o =>
+              `<option ${c.step2.crankStatus === o ? "selected" : ""}>${o}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Vùng phát tiếng kêu lạ</label>
+          <select onchange="updateNested('step2.noiseZone', this.value)">
+            ${["Không có tiếng kêu bất thường", "Đầu quy-lát (cam, cò, xupap, tăng cam)", "Giữa lốc máy (dên, biên, bạc đạn trục)", "Bên truyền động CVT / Nồi côn", "Ống xả / Pô / Che nhiệt"].map(o =>
+              `<option ${c.step2.noiseZone === o ? "selected" : ""}>${o}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Màu khói ống xả</label>
+          <select onchange="updateNested('step2.exhaustSmoke', this.value)">
+            ${["Bình thường (không khói)", "Khói đen (dư xăng / nghẹt lọc gió)", "Khói xanh xám (lọt nhớt buồng đốt)", "Khói trắng đặc (lọt nước làm mát)"].map(o =>
+              `<option ${c.step2.exhaustSmoke === o ? "selected" : ""}>${o}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Mã lỗi DTC đọc được (nếu xe FI)</label>
+          <input type="text" value="${escapeHtml(c.step2.dtcCodes)}" placeholder="VD: P0118, P0201 hoặc Không có"
+            oninput="updateNested('step2.dtcCodes', this.value)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📊 2.3 Thông số Live Data (Máy đọc lỗi / Đồng hồ đo)</div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Điện áp ắc quy (V) [Chuẩn: 12.5 - 14.5V]</label>
+          <input type="number" step="0.1" value="${escapeHtml(ld.battV)}" placeholder="VD: 12.6"
+            oninput="updateNested('step2.liveData.battV', this.value)" />
+        </div>
+        <div class="field">
+          <label>Nhiệt độ động cơ ECT (°C) [Chuẩn: 75 - 98°C]</label>
+          <input type="number" value="${escapeHtml(ld.ectC)}" placeholder="VD: 88"
+            oninput="updateNested('step2.liveData.ectC', this.value)" />
+        </div>
+        <div class="field">
+          <label>Góc mở bướm ga TPS (° / %) [Garanty: 0°]</label>
+          <input type="text" value="${escapeHtml(ld.tpsPct)}" placeholder="VD: 0.0° / 0.48V"
+            oninput="updateNested('step2.liveData.tpsPct', this.value)" />
+        </div>
+        <div class="field">
+          <label>Thời gian phun xăng (ms) [Garanty: 2.0 - 2.6ms]</label>
+          <input type="number" step="0.1" value="${escapeHtml(ld.injMs)}" placeholder="VD: 2.3"
+            oninput="updateNested('step2.liveData.injMs', this.value)" />
+        </div>
+      </div>
+      <div data-live>${battWarn ? `<div class="alert alert-fail">⚠️ Cảnh báo điện áp ắc quy/sạc (${ld.battV}V) nằm ngoài ngưỡng tiêu chuẩn!</div>` : ""}
+      ${ectWarn ? `<div class="alert alert-fail">⚠️ Cảnh báo nhiệt độ động cơ cao (${ld.ectC}°C)! Kiểm tra hệ thống làm mát.</div>` : ""}</div>
+    </div>
+  `;
+}
+
+/* -------------------- STAGE 3 -------------------- */
+function renderStage3(c) {
+  const groups = {};
+  SYSTEM_TESTS.forEach(t => {
+    if (!groups[t.sys]) groups[t.sys] = [];
+    groups[t.sys].push(t);
+  });
+
+  const failedList = getFailedTests(c);
+  const suggestions = getSmartSuggestions(c);
+  const g1 = checkGate1(c);
+
+  return `
+    <div class="alert alert-info">
+      <strong>Quy tắc chốt pan chuẩn:</strong> Đo kiểm theo từng hệ thống, đánh dấu <strong>FAIL</strong> vào hạng mục lệch chuẩn kèm thông số đo thực tế. Hệ thống chỉ mở khóa sang Bước 4 khi có <strong>≥ 1 hạng mục FAIL</strong> và đã xác định <strong>Nguyên nhân gốc rễ</strong>.
+    </div>
+
+    ${Object.entries(groups).map(([sysName, tests]) => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${sysName}</div>
+        </div>
+        ${tests.map(t => {
+          const cur = c.step3.tests[t.id] || { status: "", note: "" };
+          return `
+            <div class="check-item ${cur.status === "PASS" ? "is-pass" : cur.status === "FAIL" ? "is-fail" : ""}">
+              <div class="check-top">
+                <div>
+                  <div class="check-name">${t.name}</div>
+                  <div class="check-std">${t.std}</div>
+                </div>
+                <div class="status-group">
+                  <button type="button" class="st-btn pass ${cur.status === "PASS" ? "active" : ""}" onclick="setSystemTest('${t.id}', 'PASS')">PASS</button>
+                  <button type="button" class="st-btn fail ${cur.status === "FAIL" ? "active" : ""}" onclick="setSystemTest('${t.id}', 'FAIL')">FAIL</button>
+                  <button type="button" class="st-btn na ${cur.status === "NA" ? "active" : ""}" onclick="setSystemTest('${t.id}', 'NA')">N/A</button>
+                </div>
+              </div>
+              <input type="text" style="margin-top:7px; font-size:13px; padding:7px 9px;"
+                value="${escapeHtml(cur.note || "")}"
+                placeholder="Ghi thông số đo thực tế (VD: Áp bơm 1.8 kg/cm², khe hở xupap 0.00mm...)"
+                oninput="setSystemTestNote('${t.id}', this.value)" />
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `).join("")}
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">➕ Bài kiểm tra chuyên sâu bổ sung</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addCustomTest()">+ Thêm mục đo</button>
+      </div>
+      ${(c.step3.customTests || []).length === 0 ? `<div style="font-size:12.5px; color:var(--text-muted);">Chưa có bài đo bổ sung. Bấm "+ Thêm mục đo" nếu cần đo chi tiết riêng theo dòng xe.</div>` : ""}
+      ${(c.step3.customTests || []).map((ct, idx) => `
+        <div class="check-item ${ct.status === "PASS" ? "is-pass" : ct.status === "FAIL" ? "is-fail" : ""}">
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input type="text" value="${escapeHtml(ct.name)}" placeholder="Tên hạng mục kiểm tra..."
+              oninput="updateCustomTest(${idx}, 'name', this.value)" />
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeCustomTest(${idx})">Xóa</button>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" value="${escapeHtml(ct.note)}" placeholder="Kết quả đo thực tế..."
+              oninput="updateCustomTest(${idx}, 'note', this.value)" />
+            <button type="button" class="st-btn pass ${ct.status === "PASS" ? "active" : ""}" onclick="updateCustomTest(${idx}, 'status', 'PASS')">PASS</button>
+            <button type="button" class="st-btn fail ${ct.status === "FAIL" ? "active" : ""}" onclick="updateCustomTest(${idx}, 'status', 'FAIL')">FAIL</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="card" style="border: 2px solid ${g1.passed ? "var(--ok)" : "var(--primary)"};">
+      <div class="card-header">
+        <div class="card-title">🎯 CỔNG 1: Chốt Nguyên Nhân Gốc Rễ (Root Cause)</div>
+        <span class="badge ${g1.passed ? "badge-ok" : "badge-warn"}">${g1.passed ? "ĐÃ CHỐT PAN" : "CHƯA KHÓA"}</span>
+      </div>
+
+      ${suggestions.length > 0 ? `
+        <div class="alert alert-info">
+          <strong>💡 Gợi ý chẩn đoán từ dữ liệu đo (chạm để chọn nhanh):</strong>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+            ${suggestions.map(sg => `
+              <button type="button" class="btn btn-outline btn-sm" style="justify-content:flex-start; text-align:left;"
+                onclick="applySuggestedCause('${escapeJs(sg.cause)}')">
+                ⚡ ${sg.cause} <span style="color:var(--text-muted); font-weight:400;">(${sg.score})</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <div style="font-size:12.5px; margin-bottom:8px;">
+        Hạng mục đo <strong>FAIL</strong> hiện tại: <strong>${failedList.length}</strong>
+        ${failedList.length > 0 ? `(${failedList.map(f => escapeHtml(f.name)).join(", ")})` : " — Cần ít nhất 1 mục FAIL"}
+      </div>
+
+      <div class="field">
+        <label>Nguyên nhân gốc rễ (Root Cause) *</label>
+        <textarea placeholder="Ghi rõ bộ phận hư hỏng gốc dẫn tới triệu chứng của xe..."
+          oninput="updateRootCause(this.value)">${escapeHtml(c.step3.rootCause)}</textarea>
+      </div>
+      <div class="field">
+        <label>Nguyên nhân phụ / Hư hỏng hệ quả kèm theo (nếu có)</label>
+        <input type="text" value="${escapeHtml(c.step3.secondaryCause)}"
+          placeholder="VD: Hở xupap xả làm cháy bugi & đóng muội buồng đốt"
+          oninput="updateNested('step3.secondaryCause', this.value)" />
+      </div>
+
+      <button type="button" class="btn ${g1.passed ? "btn-navy" : "btn-primary"} btn-block" onclick="lockPanAndProceed()">
+        ${g1.passed ? "✅ Đã chốt pan bệnh — Chuyển sang Bước 4 (Báo giá)" : "🔒 Xác nhận Chốt Pan Bệnh & Mở khóa Bước 4"}
+      </button>
+    </div>
+  `;
+}
+
+/* -------------------- STAGE 4 -------------------- */
+function renderStage4(c) {
+  const totals = calcQuoteTotals(c);
+  const g2 = checkGate2(c);
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">💰 4.1 Lập phương án & Bảng báo giá minh bạch</div>
+        <span class="badge badge-info">Giai đoạn 4/6</span>
+      </div>
+      <div class="alert alert-ok" style="margin-bottom:10px;">
+        <strong>Pan đã chốt:</strong> ${escapeHtml(c.step3.rootCause)}
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="addQuoteItem('must')">+ Bắt buộc sửa ngay</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addQuoteItem('should')">+ Nên làm cùng lúc</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="addQuoteItem('watch')">+ Khuyến nghị theo dõi</button>
+      </div>
+
+      ${c.step4.items.length === 0 ? `<div style="font-size:13px; color:var(--text-muted); padding:8px 0;">Chưa có hạng mục báo giá. Thêm phụ tùng & tiền công ở các nút trên.</div>` : ""}
+
+      ${c.step4.items.map((it, idx) => {
+        const sub = (Number(it.qty) || 0) * (Number(it.unitPrice) || 0) + (Number(it.labor) || 0);
+        return `
+          <div class="quote-row">
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <select style="width:auto; font-size:12px; padding:6px 8px;" onchange="updateQuoteItem(${idx}, 'priority', this.value)">
+                <option value="must" ${it.priority === "must" ? "selected" : ""}>🔴 Bắt buộc</option>
+                <option value="should" ${it.priority === "should" ? "selected" : ""}>🟡 Nên làm cùng</option>
+                <option value="watch" ${it.priority === "watch" ? "selected" : ""}>🔵 Theo dõi</option>
+              </select>
+              <input type="text" value="${escapeHtml(it.name)}" placeholder="Tên phụ tùng / công việc..."
+                oninput="updateQuoteItem(${idx}, 'name', this.value)" />
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeQuoteItem(${idx})">✕</button>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label>Số lượng</label>
+                <input type="number" min="1" value="${it.qty}" oninput="updateQuoteItem(${idx}, 'qty', this.value)" />
+              </div>
+              <div>
+                <label>Đơn giá vật tư (đ)</label>
+                <input type="number" step="1000" value="${it.unitPrice}" oninput="updateQuoteItem(${idx}, 'unitPrice', this.value)" />
+              </div>
+              <div>
+                <label>Tiền công thợ (đ)</label>
+                <input type="number" step="1000" value="${it.labor}" oninput="updateQuoteItem(${idx}, 'labor', this.value)" />
+              </div>
+            </div>
+            <div class="quote-meta">
+              <span style="color:var(--text-muted);">Loại hàng:
+                <select style="width:auto; display:inline; padding:3px 6px; font-size:12px;" onchange="updateQuoteItem(${idx}, 'grade', this.value)">
+                  <option ${it.grade === "Chính hãng" ? "selected" : ""}>Chính hãng</option>
+                  <option ${it.grade === "OEM / Nhật" ? "selected" : ""}>OEM / Nhật</option>
+                  <option ${it.grade === "Gia công / Phục hồi" ? "selected" : ""}>Gia công / Phục hồi</option>
+                </select>
+              </span>
+              <strong data-live>Thành tiền: ${formatVND(sub)}</strong>
+            </div>
+          </div>
+        `;
+      }).join("")}
+
+      <div class="field" style="margin-top:10px;">
+        <label>Dự phòng tháo rã / phát sinh ẩn (nếu cần rã máy mới chốt 100%)</label>
+        <input type="number" step="10000" value="${c.step4.disassemblyContingency}"
+          oninput="updateNested('step4.disassemblyContingency', Number(this.value) || 0)" />
+      </div>
+
+      <div data-live class="card" style="background:var(--surface-alt); margin-top:10px; margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span>🔴 Bắt buộc sửa ngay:</span><strong>${formatVND(totals.mustTotal)}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span>🟡 Nên làm cùng lúc:</span><strong>${formatVND(totals.shouldTotal)}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span>🔵 Khuyến nghị theo dõi:</span><strong>${formatVND(totals.watchTotal)}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+          <span>🛡️ Dự phòng tháo rã:</span><strong>${formatVND(totals.contingency)}</strong>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:6px; display:flex; justify-content:space-between; font-size:16px; color:var(--primary-dark);">
+          <strong>TỔNG DỰ TOÁN:</strong><strong>${formatVND(totals.grandTotal)}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border: 2px solid ${g2 ? "var(--ok)" : "var(--warn)"};">
+      <div class="card-header">
+        <div class="card-title">✍️ CỔNG 2: Xác nhận khách hàng duyệt báo giá</div>
+        <span class="badge ${g2 ? "badge-ok" : "badge-warn"}">${g2 ? "KHÁCH ĐÃ DUYỆT" : "CHỜ DUYỆT"}</span>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; cursor:pointer; margin-bottom:8px;">
+        <input type="checkbox" style="width:18px; height:18px;" ${c.step4.customerApproved ? "checked" : ""}
+          onchange="updateNested('step4.customerApproved', this.checked)" />
+        <span>Khách hàng đã nghe tư vấn, đồng ý phương án & chi phí sửa chữa</span>
+      </label>
+      <div class="field">
+        <label>Ghi chú thỏa thuận (trả lại đồ cũ, thời gian giao xe...)</label>
+        <input type="text" value="${escapeHtml(c.step4.approvalNote)}" placeholder="VD: Khách duyệt làm mục bắt buộc + vệ sinh họng ga, giao 17h"
+          oninput="updateNested('step4.approvalNote', this.value)" />
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------- STAGE 5 -------------------- */
+function renderStage5(c) {
+  const checkedCount = Object.values(c.step5.sopChecked).filter(Boolean).length;
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔧 5.1 Kiểm soát chất lượng lắp ráp (SOP)</div>
+        <span class="badge badge-info">${checkedCount}/${SOP_CHECKLIST.length} đạt</span>
+      </div>
+      <div class="field">
+        <label>Kỹ thuật viên trực tiếp thực hiện</label>
+        <input type="text" value="${escapeHtml(c.step5.techName)}"
+          oninput="updateNested('step5.techName', this.value)" />
+      </div>
+      ${SOP_CHECKLIST.map((rule, idx) => {
+        const checked = !!c.step5.sopChecked[idx];
+        return `
+          <label class="check-item ${checked ? "is-pass" : ""}" style="display:flex; align-items:flex-start; gap:9px; cursor:pointer;">
+            <input type="checkbox" style="width:18px; height:18px; margin-top:2px; flex-shrink:0;" ${checked ? "checked" : ""}
+              onchange="toggleSop(${idx}, this.checked)" />
+            <span style="font-size:13px; ${checked ? "text-decoration:line-through; color:var(--text-muted);" : ""}">${rule}</span>
+          </label>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📝 5.2 Nhật ký kỹ thuật & Phát sinh trong lúc tháo lắp</div>
+      </div>
+      <div class="field">
+        <label>Ghi nhận chi tiết thông số sau sửa hoặc lỗi ẩn phát hiện thêm</label>
+        <textarea placeholder="VD: Áp bơm xăng sau thay đạt 3.0 kg/cm², khe hở xupap nạp 0.10mm - xả 0.15mm..."
+          oninput="updateNested('step5.extraFindings', this.value)">${escapeHtml(c.step5.extraFindings)}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------- STAGE 6 -------------------- */
+function renderStage6(c) {
+  const totals = calcQuoteTotals(c);
+  const g3 = checkGate3(c);
+
+  return `
+    <div class="card" style="border: 2px solid ${g3 ? "var(--ok)" : "var(--primary)"};">
+      <div class="card-header">
+        <div class="card-title">🏁 CỔNG 3: Nghiệm thu chạy thử & Đối chứng lỗi</div>
+        <span class="badge ${g3 ? "badge-ok" : "badge-warn"}">${g3 ? "ĐẠT NGHIỆM THU" : "CHƯA HOÀN TẤT"}</span>
+      </div>
+
+      <label class="check-item ${c.step6.idleCheck ? "is-pass" : ""}" style="display:flex; align-items:center; gap:9px; cursor:pointer;">
+        <input type="checkbox" style="width:18px; height:18px;" ${c.step6.idleCheck ? "checked" : ""}
+          onchange="updateNested('step6.idleCheck', this.checked)" />
+        <span style="font-size:13px;"><strong>1. Kiểm tra tĩnh & Nổ garanty:</strong> Dễ nổ nguội/nóng, vòng tua cầm chừng êm đều, đèn MIL tắt</span>
+      </label>
+
+      <label class="check-item ${c.step6.leakCheck ? "is-pass" : ""}" style="display:flex; align-items:center; gap:9px; cursor:pointer;">
+        <input type="checkbox" style="width:18px; height:18px;" ${c.step6.leakCheck ? "checked" : ""}
+          onchange="updateNested('step6.leakCheck', this.checked)" />
+        <span style="font-size:13px;"><strong>2. Kiểm tra kín khít & An toàn:</strong> Không rò rỉ xăng, nhớt, nước làm mát; phanh/đèn/còi chuẩn</span>
+      </label>
+
+      <label class="check-item ${c.step6.roadTestDone ? "is-pass" : ""}" style="display:flex; align-items:center; gap:9px; cursor:pointer;">
+        <input type="checkbox" style="width:18px; height:18px;" ${c.step6.roadTestDone ? "checked" : ""}
+          onchange="updateNested('step6.roadTestDone', this.checked)" />
+        <span style="font-size:13px;"><strong>3. Chạy thử thực tế (Road Test):</strong> Đã test đúng dải ga/tốc độ khách từng phàn nàn, hết hoàn toàn triệu chứng</span>
+      </label>
+
+      <label class="check-item" style="display:flex; align-items:center; gap:9px; cursor:pointer; background:var(--ok-soft); border-color:#86efac;">
+        <input type="checkbox" style="width:18px; height:18px;" ${c.step6.verified ? "checked" : ""}
+          onchange="updateNested('step6.verified', this.checked)" />
+        <span style="font-size:13.5px; color:#14532d;"><strong>4. XÁC NHẬN HẾT PAN & SẴN SÀNG BÀN GIAO XE</strong></span>
+      </label>
+
+      <div class="field" style="margin-top:8px;">
+        <label>Lời dặn khách hàng sau sửa chữa & Lịch bảo dưỡng kế tiếp</label>
+        <textarea placeholder="VD: Chạy rà nhẹ nhàng 300km đầu, kiểm tra thay nhớt định kỳ sau 1.500km..."
+          oninput="updateNested('step6.handoverAdvice', this.value)">${escapeHtml(c.step6.handoverAdvice)}</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🔁 Vòng lặp kiểm soát tái khám (Nếu xe quay lại)</div>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; margin-bottom:8px;">
+        <input type="checkbox" style="width:17px; height:17px;" ${c.step6.revisitFlag ? "checked" : ""}
+          onchange="updateNested('step6.revisitFlag', this.checked)" />
+        <span>Đánh dấu xe quay lại bảo hành / tái phát triệu chứng cũ</span>
+      </label>
+      ${c.step6.revisitFlag ? `
+        <div class="field">
+          <label>Nguyên nhân ca trước chưa triệt để (để cập nhật lại quy tắc đo)</label>
+          <input type="text" value="${escapeHtml(c.step6.revisitReason)}" placeholder="VD: Mới thay bugi nhưng chưa đo áp bơm xăng khi nóng..."
+            oninput="updateNested('step6.revisitReason', this.value)" />
+        </div>
+      ` : ""}
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📄 Biên bản kỹ thuật & Bàn giao</div>
+        <div style="display:flex; gap:6px;" class="no-print">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyCustomerReport()">📋 Copy gửi khách</button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">🖨️ In phiếu</button>
+        </div>
+      </div>
+      <div data-live style="font-size:13px; line-height:1.65;">
+        <div><strong>Đơn vị sửa chữa:</strong> Tool Lê Vũ Thành - 0948172172</div>
+        <div><strong>Xe:</strong> ${escapeHtml(c.plate || "Chưa nhập")} — ${escapeHtml(c.model || "")} (${c.odo ? escapeHtml(c.odo) + " km" : "N/A"})</div>
+        <div><strong>Khách hàng:</strong> ${escapeHtml(c.customerName || "Khách lẻ")} ${c.customerPhone ? "(" + escapeHtml(c.customerPhone) + ")" : ""}</div>
+        <div><strong>Nguyên nhân gốc đã xử lý:</strong> ${escapeHtml(c.step3.rootCause || "Chưa chốt")}</div>
+        <div><strong>Hạng mục thực hiện:</strong> ${c.step4.items.length > 0 ? c.step4.items.map(i => `${escapeHtml(i.name)} (x${Number(i.qty) || 0})`).join(", ") : "Kiểm tra kỹ thuật"}</div>
+        <div><strong>Tổng chi phí:</strong> <strong style="color:var(--primary-dark);">${formatVND(totals.grandTotal)}</strong></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   6. EVENT HANDLERS & MUTATIONS
+   ========================================================================== */
+function updateField(key, val) {
+  const c = getActiveCase();
+  c[key] = val;
+  saveCurrentState();
+}
+
+function updateNested(path, val) {
+  const c = getActiveCase();
+  const parts = path.split(".");
+  let obj = c;
+  for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+  obj[parts[parts.length - 1]] = val;
+  saveCurrentState();
+  if (path === "step4.customerApproved" || typeof val === "boolean") {
+    renderAll();
+  } else if (path.startsWith("step2.liveData") || path.startsWith("step6.")) {
+    refreshLive();
+  } else if (path === "step4.disassemblyContingency") {
+    resetApproval(c);
+    refreshLive();
+  }
+}
+
+function toggleArrayItem(key, item) {
+  const c = getActiveCase();
+  const arr = c[key] || [];
+  const idx = arr.indexOf(item);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(item);
+  c[key] = arr;
+  saveCurrentState();
+  renderAll();
+}
+
+function setSafety(id, status) {
+  const c = getActiveCase();
+  c.step2.safety[id] = status;
+  saveCurrentState();
+  renderAll();
+}
+
+function setSystemTest(id, status) {
+  const c = getActiveCase();
+  if (!c.step3.tests[id]) c.step3.tests[id] = { status: "", note: "" };
+  c.step3.tests[id].status = status;
+  if (getFailedTests(c).length === 0) c.step3.panLocked = false;
+  saveCurrentState();
+  renderAll();
+}
+
+function setSystemTestNote(id, note) {
+  const c = getActiveCase();
+  if (!c.step3.tests[id]) c.step3.tests[id] = { status: "", note: "" };
+  c.step3.tests[id].note = note;
+  saveCurrentState();
+}
+
+function addCustomTest() {
+  const c = getActiveCase();
+  c.step3.customTests.push({
+    id: "CT-" + Date.now(),
+    name: "",
+    status: "FAIL",
+    note: ""
+  });
+  saveCurrentState();
+  renderAll();
+}
+
+function updateCustomTest(idx, field, val) {
+  const c = getActiveCase();
+  c.step3.customTests[idx][field] = val;
+  saveCurrentState();
+  if (field === "status") renderAll();
+}
+
+function removeCustomTest(idx) {
+  const c = getActiveCase();
+  c.step3.customTests.splice(idx, 1);
+  saveCurrentState();
+  renderAll();
+}
+
+function applySuggestedCause(cause) {
+  const c = getActiveCase();
+  c.step3.rootCause = cause;
+  saveCurrentState();
+  renderAll();
+  showToast("⚡ Đã điền nguyên nhân gốc rễ gợi ý");
+}
+
+function updateRootCause(val) {
+  const c = getActiveCase();
+  c.step3.rootCause = val;
+  if (val.trim().length < 4) c.step3.panLocked = false;
+  saveCurrentState();
+}
+
+function lockPanAndProceed() {
+  const c = getActiveCase();
+  const failed = getFailedTests(c);
+  if (failed.length < 1) {
+    showToast("⚠️ Cần ít nhất 1 bài kiểm tra đánh dấu FAIL trước khi chốt pan!");
+    return;
+  }
+  if ((c.step3.rootCause || "").trim().length < 4) {
+    showToast("⚠️ Vui lòng nhập rõ Nguyên nhân gốc rễ trước khi chốt pan!");
+    return;
+  }
+  c.step3.panLocked = true;
+  c.currentStep = 4;
+  saveCurrentState(true);
+  renderAll();
+  showToast("✅ Đã chốt pan bệnh & mở khóa Bước 4!");
+}
+
+function addQuoteItem(priority) {
+  const c = getActiveCase();
+  c.step4.items.push({
+    priority,
+    name: "",
+    qty: 1,
+    unitPrice: 0,
+    labor: 0,
+    grade: "Chính hãng"
+  });
+  resetApproval(c);
+  saveCurrentState();
+  renderAll();
+}
+
+function updateQuoteItem(idx, field, val) {
+  const c = getActiveCase();
+  c.step4.items[idx][field] = (field === "qty" || field === "unitPrice" || field === "labor") ? Number(val) : val;
+  saveCurrentState();
+  resetApproval(c);
+  if (field === "priority" || field === "grade") renderAll();
+  else refreshLive();
+}
+
+function removeQuoteItem(idx) {
+  const c = getActiveCase();
+  c.step4.items.splice(idx, 1);
+  resetApproval(c);
+  saveCurrentState();
+  renderAll();
+}
+
+function toggleSop(idx, checked) {
+  const c = getActiveCase();
+  c.step5.sopChecked[idx] = checked;
+  saveCurrentState();
+  renderAll();
+}
+
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
+
+function copyCustomerReport() {
+  const c = getActiveCase();
+  const totals = calcQuoteTotals(c);
+  const lines = [
+    "BIÊN BẢN KIỂM TRA & SỬA CHỮA XE MÁY",
+    "Đơn vị: Tool Lê Vũ Thành - 0948172172",
+    `Biển số: ${c.plate || "N/A"} | Dòng xe: ${c.model || "N/A"} | ODO: ${c.odo || "N/A"} km`,
+    `Triệu chứng tiếp nhận: ${c.customerStory || (c.symptoms || []).join(", ")}`,
+    `Nguyên nhân gốc rễ: ${c.step3.rootCause || "Chưa chốt"}`,
+    "Hạng mục thực hiện:",
+    ...c.step4.items.map(i => `- ${i.name} (x${i.qty} - ${i.grade}): ${formatVND(i.qty * i.unitPrice + i.labor)}`),
+    totals.contingency > 0 ? `- Dự phòng tháo rã: ${formatVND(totals.contingency)}` : null,
+    `TỔNG CHI PHÍ: ${formatVND(totals.grandTotal)}`,
+    c.step6.handoverAdvice ? `Lưu ý sau sửa: ${c.step6.handoverAdvice}` : null
+  ].filter(Boolean);
+
+  copyTextSafe(lines.join("\n")).then(() => {
+    showToast("📋 Đã copy biên bản kỹ thuật để gửi Zalo/SMS cho khách!");
+  });
+}
+
+/* ==========================================================================
+   7. CASES MODAL & BACKUP
+   ========================================================================== */
+function openCasesModal() {
+  renderCasesList();
+  document.getElementById("casesModal").classList.add("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function renderCasesList() {
+  const doneCount = cases.filter(x => x.step6?.verified).length;
+  const lockedCount = cases.filter(x => x.step3?.panLocked && !x.step6?.verified).length;
+  document.getElementById("casesKpiStrip").innerHTML = `
+    <div class="kpi-card"><div class="kpi-val">${cases.length}</div><div class="kpi-lbl">Tổng phiếu xe</div></div>
+    <div class="kpi-card"><div class="kpi-val" style="color:var(--info);">${lockedCount}</div><div class="kpi-lbl">Đã chốt pan</div></div>
+    <div class="kpi-card"><div class="kpi-val" style="color:var(--ok);">${doneCount}</div><div class="kpi-lbl">Hoàn tất giao xe</div></div>
+  `;
+
+  const q = (document.getElementById("caseSearchInput")?.value || "").toLowerCase().trim();
+  const container = document.getElementById("casesListContainer");
+  const filtered = cases.filter(item =>
+    !q ||
+    (item.plate || "").toLowerCase().includes(q) ||
+    (item.model || "").toLowerCase().includes(q) ||
+    (item.customerName || "").toLowerCase().includes(q) ||
+    (item.customerPhone || "").toLowerCase().includes(q)
+  );
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:18px;">Không tìm thấy phiếu xe phù hợp.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => {
+    const isAct = item.id === activeCaseId;
+    const statusBadge = item.step6?.verified
+      ? `<span class="badge badge-ok">Hoàn tất</span>`
+      : item.step3?.panLocked
+      ? `<span class="badge badge-info">Đã chốt pan</span>`
+      : `<span class="badge badge-warn">Bước ${item.currentStep}/6</span>`;
+
+    return `
+      <div class="case-item ${isAct ? "active" : ""}" onclick="selectCase('${item.id}')">
+        <div style="min-width:0;">
+          <div style="font-weight:800; font-size:14px;">${escapeHtml(item.plate || "Chưa nhập biển số")} • ${escapeHtml(item.model || "Chưa rõ dòng xe")}</div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            Khách: ${escapeHtml(item.customerName || "Khách lẻ")} ${item.customerPhone ? "• " + escapeHtml(item.customerPhone) : ""} • ${new Date(item.updatedAt).toLocaleDateString("vi-VN")}
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          ${statusBadge}
+          ${cases.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteCase('${item.id}')">Xóa</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectCase(id) {
+  activeCaseId = id;
+  localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, activeCaseId);
+  closeModal("casesModal");
+  renderAll();
+}
+
+function createNewCase() {
+  const c = createEmptyCase();
+  cases.unshift(c);
+  activeCaseId = c.id;
+  saveCurrentState();
+  closeModal("casesModal");
+  renderAll();
+  showToast("🆕 Đã tạo phiếu tiếp nhận xe mới");
+}
+
+function createSampleCase() {
+  const sample = createEmptyCase({
+    currentStep: 3,
+    plate: "29D2-567.89",
+    model: "Honda Vision 110 FI (2022)",
+    fuelType: "FI (Phun xăng điện tử)",
+    odo: "31400",
+    customerName: "Anh Minh",
+    customerPhone: "0912345678",
+    symptoms: ["HESITATION", "STALL_IDLE"],
+    triggers: ["Mới đổ xăng ở trạm lạ"],
+    customerStory: "Xe chạy nóng máy lên ga đầu bị hụt, dừng đèn đỏ thi thoảng tắt máy.",
+    exteriorNotes: "Vỏ nhựa nguyên vẹn, gầm khô ráo.",
+    step2: {
+      safety: { oil_level: "PASS", coolant_level: "PASS", brake_throttle: "PASS", side_stand: "PASS" },
+      crankStatus: "Đề khỏe, máy quay tốt",
+      noiseZone: "Không có tiếng kêu bất thường",
+      exhaustSmoke: "Bình thường (không khói)",
+      dtcCodes: "Không có",
+      liveData: { battV: "12.7", ectC: "89", tpsPct: "0.0°", injMs: "2.9" },
+      notes: ""
+    },
+    step3: {
+      tests: {
+        fuel_pressure: { status: "FAIL", note: "Áp bơm chỉ đạt 1.9 kg/cm² (chuẩn 2.9 - 3.1 kg/cm²)" },
+        injector_carb: { status: "PASS", note: "Kim phun tơi, không rò rỉ" },
+        air_intake: { status: "PASS", note: "Lọc gió hơi bụi nhẹ" },
+        spark_plug: { status: "PASS", note: "Tia lửa xanh tốt" },
+        compression: { status: "PASS", note: "Áp nén đạt 11.5 kg/cm²" }
+      },
+      customTests: [],
+      rootCause: "Bơm xăng yếu / Nghẹt lưới lọc xăng trong thùng (tụt áp xuống 1.9 kg/cm²)",
+      secondaryCause: "Thời gian phun kéo dài bù thiếu áp nhiên liệu",
+      panLocked: false
+    }
+  });
+  cases.unshift(sample);
+  activeCaseId = sample.id;
+  saveCurrentState();
+  closeModal("casesModal");
+  renderAll();
+  showToast("⚡ Đã tạo ca mẫu Honda Vision FI để thực hành");
+}
+
+function deleteCase(id) {
+  if (!confirm("Bạn chắc chắn muốn xóa phiếu xe này?")) return;
+  cases = cases.filter(x => x.id !== id);
+  if (activeCaseId === id) activeCaseId = cases[0]?.id || null;
+  StorageAdapter.saveCases(cases);
+  renderCasesList();
+  renderAll();
+  showToast("🗑️ Đã xóa phiếu xe");
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: "Tool Lê Vũ Thành- 0948172172", cases }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `backup-tool-le-vu-thanh-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("⬇️ Đã tải xuống tệp sao lưu JSON");
+}
+
+function importBackupJSON(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const imported = Array.isArray(parsed) ? parsed : parsed.cases;
+      if (!Array.isArray(imported) || imported.length === 0) throw new Error("Dữ liệu không hợp lệ");
+      mergeCases(imported);
+      activeCaseId = activeCaseId || cases[0]?.id;
+      StorageAdapter.saveCases(cases);
+      renderCasesList();
+      renderAll();
+      showToast(`✅ Đã khôi phục thành công ${cases.length} phiếu xe!`);
+    } catch (e) {
+      alert("Lỗi đọc file sao lưu JSON: " + e.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ==========================================================================
+   8. CLOUD ADMIN GATE (PASSWORD PROTECTED BY LE VU THANH)
+   ========================================================================== */
+function openCloudModal() {
+  document.getElementById("adminPassError").classList.add("hidden");
+  document.getElementById("adminPassInput").value = "";
+  syncCloudModalView();
+  document.getElementById("cloudModal").classList.add("open");
+}
+
+function syncCloudModalView() {
+  const lockedView = document.getElementById("cloudLockedView");
+  const unlockedView = document.getElementById("cloudUnlockedView");
+  if (isCloudUnlocked) {
+    lockedView.classList.add("hidden");
+    unlockedView.classList.remove("hidden");
+    const cfg = StorageAdapter.getCloudConfig();
+    document.getElementById("dbModeSelect").value = cfg.mode || "local";
+    document.getElementById("sbUrl").value = cfg.sbUrl || "";
+    document.getElementById("sbKey").value = cfg.sbKey || "";
+    document.getElementById("customApiUrl").value = cfg.customApiUrl || "";
+    document.getElementById("customApiToken").value = cfg.customApiToken || "";
+    toggleDbFields();
+  } else {
+    lockedView.classList.remove("hidden");
+    unlockedView.classList.add("hidden");
+  }
+  updateTopHeader();
+}
+
+async function unlockCloudAdmin() {
+  const input = document.getElementById("adminPassInput").value.trim();
+  const errEl = document.getElementById("adminPassError");
+  if (!input) {
+    errEl.textContent = "Vui lòng nhập mật khẩu quản trị.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const inputHash = await sha256Hex(input);
+  let savedHash = localStorage.getItem(STORAGE_KEYS.ADMIN_HASH);
+  // Xóa mật khẩu mặc định cũ (đã lộ trong mã nguồn)
+  if (savedHash === await sha256Hex("LVT" + "0948172172")) savedHash = null;
+  if (!savedHash) {
+    if (input.length < 8 || input === "LVT" + "0948172172") {
+      errEl.textContent = "Lần đầu trên máy này: hãy tự đặt mật khẩu mới, tối thiểu 8 ký tự.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    if (prompt("Nhập lại mật khẩu mới để xác nhận:") !== input) return;
+    localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, inputHash);
+    savedHash = inputHash;
+  }
+
+  if (inputHash === savedHash) {
+    isCloudUnlocked = true;
+    errEl.classList.add("hidden");
+    syncCloudModalView();
+    showToast("🔓 Đã mở khóa quyền quản trị Cloud");
+  } else {
+    errEl.textContent = "❌ Mật khẩu quản trị không đúng! Vui lòng liên hệ Lê Vũ Thành (0948172172) để được cấp quyền.";
+    errEl.classList.remove("hidden");
+  }
+}
+
+function lockCloudAdmin() {
+  isCloudUnlocked = false;
+  sbToken = null;
+  syncCloudModalView();
+  showToast("🔒 Đã khóa phiên quản trị Cloud");
+}
+
+function toggleDbFields() {
+  const mode = document.getElementById("dbModeSelect").value;
+  document.getElementById("supabaseFields").classList.toggle("hidden", mode !== "supabase");
+  document.getElementById("customApiFields").classList.toggle("hidden", mode !== "custom");
+}
+
+function saveCloudConfig() {
+  if (!isCloudUnlocked) return;
+  const cfg = {
+    mode: document.getElementById("dbModeSelect").value,
+    sbUrl: document.getElementById("sbUrl").value.trim(),
+    sbKey: document.getElementById("sbKey").value.trim(),
+    customApiUrl: document.getElementById("customApiUrl").value.trim(),
+    customApiToken: document.getElementById("customApiToken").value.trim()
+  };
+  StorageAdapter.saveCloudConfig(cfg);
+  document.getElementById("cloudSyncStatus").textContent = "✅ Đã lưu cấu hình kết nối database.";
+  showToast("💾 Đã lưu cấu hình Cloud");
+}
+
+let sbToken = null; // chỉ giữ trong bộ nhớ, tải lại trang phải đăng nhập lại
+
+async function sbLogin() {
+  saveCloudConfig();
+  const cfg = StorageAdapter.getCloudConfig();
+  const st = document.getElementById("cloudSyncStatus");
+  try {
+    const res = await fetch(`${cfg.sbUrl.replace(/\/$/, "")}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.sbKey },
+      body: JSON.stringify({ email: document.getElementById("sbEmail").value.trim(), password: document.getElementById("sbPass").value })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    sbToken = (await res.json()).access_token;
+    document.getElementById("sbPass").value = "";
+    st.textContent = "Đã đăng nhập Supabase.";
+  } catch (err) {
+    st.textContent = "Đăng nhập thất bại: " + err.message;
+  }
+}
+
+async function syncAllToCloud() {
+  if (!isCloudUnlocked) return;
+  saveCloudConfig();
+  const st = document.getElementById("cloudSyncStatus");
+  st.textContent = "⏳ Đang đồng bộ lên máy chủ...";
+  try {
+    for (const item of cases) {
+      await StorageAdapter.pushCaseOnline(item);
+    }
+    st.textContent = `✅ Đã đẩy thành công ${cases.length} phiếu xe lên Cloud lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+  } catch (err) {
+    st.textContent = "❌ Lỗi đồng bộ: " + err.message;
+  }
+}
+
+async function pullFromCloud() {
+  if (!isCloudUnlocked) return;
+  saveCloudConfig();
+  const st = document.getElementById("cloudSyncStatus");
+  st.textContent = "⏳ Đang tải dữ liệu từ Cloud...";
+  try {
+    const remoteCases = await StorageAdapter.pullCasesOnline();
+    if (Array.isArray(remoteCases) && remoteCases.length > 0) {
+      mergeCases(remoteCases);
+      StorageAdapter.saveCases(cases);
+      renderAll();
+      st.textContent = `✅ Đã tải về ${cases.length} phiếu xe từ Cloud.`;
+    } else {
+      st.textContent = "ℹ️ Trên Cloud chưa có dữ liệu phiếu xe nào.";
+    }
+  } catch (err) {
+    st.textContent = "❌ Lỗi tải dữ liệu: " + err.message;
+  }
+}
+
+async function changeAdminPassword() {
+  if (!isCloudUnlocked) return;
+  const p1 = document.getElementById("newAdminPass").value.trim();
+  const p2 = document.getElementById("confirmAdminPass").value.trim();
+  if (p1.length < 6) {
+    alert("Mật khẩu mới phải có tối thiểu 6 ký tự.");
+    return;
+  }
+  if (p1 !== p2) {
+    alert("Hai lần nhập mật khẩu mới chưa khớp nhau.");
+    return;
+  }
+  const h = await sha256Hex(p1);
+  localStorage.setItem(STORAGE_KEYS.ADMIN_HASH, h);
+  document.getElementById("newAdminPass").value = "";
+  document.getElementById("confirmAdminPass").value = "";
+  showToast("🔑 Đã cập nhật mật khẩu quản trị Cloud mới!");
+}
+
+function copySqlSchema() {
+  const sql = document.getElementById("sqlSchemaBox").textContent;
+  copyTextSafe(sql).then(() => {
+    showToast("📋 Đã copy câu lệnh SQL! Dán vào SQL Editor của Supabase để tạo bảng.");
+  });
+}
+
+/* ==========================================================================
+   9. HELPERS & BOOTSTRAP
+   ========================================================================== */
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeJs(str) {
+  return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+(async function init() {
+  cases = StorageAdapter.loadCases().map(normalizeCase);
+  activeCaseId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID) || cases[0]?.id || null;
+  getActiveCase();
+  renderAll();
+})();
+</script>
+</body>
+</html>
